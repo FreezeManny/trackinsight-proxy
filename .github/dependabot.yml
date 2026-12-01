@@ -1,28 +1,34 @@
+# Dependency prefixes decide the release behaviour: `fix` lands in the changelog
+# and opens a release PR; `chore` is hidden and never releases on its own.
 version: 2
 updates:
-  - package-ecosystem: nix
-    directory: /
-    schedule:
-      interval: weekly
-    groups:
-      inputs:
-        patterns:
-          - "*"
-
   - package-ecosystem: cargo
     directory: /
     schedule:
       interval: weekly
+    commit-message:
+      prefix: fix
+      prefix-development: chore
+      include: scope
     groups:
       cargo:
-        patterns:
-          - "*"
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: fix
+      include: scope
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
     groups:
       actions:
-        patterns:
-          - "*"
+        patterns: ["*"]

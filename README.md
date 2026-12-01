@@ -58,12 +58,6 @@ such as `IE00B4L5YC18`.
 | `LISTEN_PORT` | `8191`      | Listen port    |
 | `RUST_LOG`    | `info`      | Log filter     |
 
-## Run (NixOS)
-
-```nix
-services.trackinsight-proxy.enable = true;
-```
-
 ## Run (Docker Compose)
 
 ```sh
@@ -74,6 +68,6 @@ curl localhost:8191/data-api/holdings/IE00B4L5YC18.json
 ## Build
 
 ```sh
-nix build .#default
-nix build .#image
+cargo build --release
+docker build -t trackinsight-proxy .
 ```
