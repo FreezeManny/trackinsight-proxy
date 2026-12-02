@@ -146,7 +146,10 @@ async fn main() -> Result<()> {
     });
     let router = Router::new()
         .route("/healthz", get(|| async { StatusCode::OK }))
-        .route("/search-api/search_v2/{query}/{*rest}", get(search))
+        .route(
+            "/search-api/search_v2/{query}/{*rest}",
+            get(search).post(search),
+        )
         .route("/data-api/funds/{file}", get(funds))
         .route("/data-api/holdings/{file}", get(holdings))
         .with_state(app);
